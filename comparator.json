@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos243.eventually_sylvester_of_sublinear_pos_var",
+    "Erdos243.eventually_sylvester_or_eventually_pairwise_coprime_of_linear_pos_var",
+    "Erdos243.eventually_sylvester_of_multi_harmonic_rate_and_superpoly_lcm_overlap",
+    "Erdos243.zero_density_collisions_of_rational_sum",
+    "Erdos243.irrational_of_pos_upper_density_dvd",
+    "Erdos243.eventually_sylvester_or_exp_repulsion",
+    "Erdos243.irrational_of_exact_sq_io",
+    "Erdos243.eventually_sylvester_iff_sylvester_step_io",
+    "Erdos243.eventually_sylvester_iff_linear_defect_io",
+    "Erdos243.eventually_sylvester_or_aho_excess_sum_tendsto_atTop",
+    "Erdos243.exists_rational_tail_intFloor_add_const_iff",
+    "Erdos243.exists_rational_intFloor_add_const_iff_nonneg"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

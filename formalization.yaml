@@ -1,0 +1,291 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Positive Variation, Exponential Repulsion, and Sharp Aho–Sloane Phase Transitions for Erdős Problem #243"
+  description: >-
+    A self-contained, elementary, CRT-free Lean 4 and Mathlib formalization of partial results
+    toward Erdős Problem #243 (Erdős–Graham 1980; Erdős–Straus 1964). For a strictly increasing
+    sequence of positive integers with a_n / a_{n-1}^2 -> 1 and rational reciprocal sum, this
+    project proves: (1) eventual Sylvester rigidity under sublinear positive variation of the
+    inverse product ratio R_j, an eventually-Sylvester vs. eventually-pairwise-coprime dichotomy
+    under linear positive variation, and rigidity under a multi-harmonic one-sided rate with
+    superpolynomial prefix-LCM overlap; (2) zero asymptotic density of non-coprime collisions and
+    an unconditional divisibility irrationality corollary; (3) an exponential repulsion dichotomy
+    (|a_{n+1}/a_n^2 - 1| > q^{-n} eventually for non-Sylvester rational sequences), exact-square
+    irrationality, and infinitely-often Sylvester-step and linear-defect lock-in equivalences; and
+    (4) an Aho–Sloane excess divergence dichotomy together with a sharp characterization showing
+    that a base alpha > 1 yields a rational positive-denominator floor-shifted reciprocal tail
+    sum_{n >= N0} 1 / floor(alpha^{2^n} + c) if and only if 1/2 <= c < 3/2 (with N0 = 0 automatic
+    for c >= 0). This formalization does not resolve Erdős Problem #243.
+  authors:
+    - "Edwin Jongsma"
+  license: "MIT"
+  responsible_maintainers:
+    - "Edwin Jongsma"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J72", "11D68", "11B37", "68V20"]
+
+sources:
+  - title: "Positive Variation, Exponential Repulsion, and Sharp Aho–Sloane Phase Transitions for Erdős Problem #243"
+    authors:
+      - "Edwin Jongsma"
+    id: "https://github.com/dionyziuz/proof_harness"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original partial results toward Erdős Problem #243 developed concurrently with the
+      accompanying manuscript by Edwin Jongsma. Novelty relative to the open literature is
+      claimed only for the specific positive-variation criteria and linear-variation coprimality
+      dichotomy (Theorem 1.2), the exponential repulsion dichotomy and infinitely-often
+      linear-defect lock-in (Theorem 1.4), and the sharp [1/2, 3/2) floor-shift classification
+      (Theorem 1.5(b)); Theorem 1.3(a) is already implied by Cook (2026) and is included for its
+      self-contained prefix-LCM proof and explicit divisibility corollary.
+  - title: "Old and New Problems and Results in Combinatorial Number Theory"
+    authors:
+      - "Paul Erdős"
+      - "Ronald L. Graham"
+    id: "Monographies de L'Enseignement Mathématique, Vol. 28, Université de Genève, 1980"
+    location: "p. 64"
+    type: "book"
+    relationship: "background"
+    note: "Poses the conjecture cataloged as Erdős Problem #243."
+  - title: "On the irrationality of certain Ahmes series"
+    authors:
+      - "Paul Erdős"
+      - "Ernst G. Straus"
+    id: "J. Indian Math. Soc. (N.S.) 27 (1963/1964), 129–133"
+    type: "paper"
+    relationship: "background"
+    note: "Foundational irrationality criteria for Ahmes series (product-ratio and prefix-LCM rigidity)."
+  - title: "The irrationality of certain infinite series"
+    authors:
+      - "Catalin Badea"
+    id: "Glasgow Math. J. 29 (1987), no. 2, 221–228"
+    type: "paper"
+    relationship: "background"
+    note: "Super-Sylvester rigidity baseline."
+  - title: "A theorem on irrationality of infinite series and applications"
+    authors:
+      - "Catalin Badea"
+    id: "Acta Arith. 63 (1993), no. 4, 313–323"
+    type: "paper"
+    relationship: "background"
+    note: "Extended super-Sylvester irrationality criterion."
+  - title: "Some doubly exponential sequences"
+    authors:
+      - "Alfred V. Aho"
+      - "Neil J. A. Sloane"
+    id: "Fibonacci Quart. 11 (1973), no. 4, 429–437"
+    type: "paper"
+    relationship: "background"
+    note: "Doubly exponential Aho–Sloane representation a_n = floor(alpha^{2^n} + c) and base constant alpha."
+  - title: "Computational Recreations in Mathematica"
+    authors:
+      - "Ilan Vardi"
+    id: "Addison-Wesley, Redwood City, CA, 1991"
+    type: "book"
+    relationship: "background"
+    note: "Sylvester's sequence constant E = 1.2640847353... and floor formula u_n = floor(E^{2^{n+1}} + 1/2)."
+  - title: "Irrationality of the reciprocal sum of doubly exponential sequences"
+    authors:
+      - "Junnosuke Koizumi"
+    id: "arXiv:2504.05933"
+    location: "Integers 26 (2026), #A28"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Proves single-step absorption for pseudo-greedy gap sequences (Lemma 13) and shows that
+      exceptional bases alpha > 1 for Type 2 irrationality of floor(alpha^{2^n}) form a countable
+      set (Theorem 4). Our Theorem 1.5(b) unconditionally proves irrationality for all alpha > 1
+      at c = 0 and determines the exact rationalizable shift interval [1/2, 3/2).
+  - title: "Reciprocal sums and the Sylvester recurrence for Erdős Problem 243; Reciprocal tail reasoning surface for Erdős Problem 243"
+    authors:
+      - "Will Cook"
+    id: "https://github.com/wcook04/plectis-erdos"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Preprints (2026) proving sharp growth-rate rigidity, bounded negative defect, double-logarithmic
+      defect bounds, and cancellation-GCD sparsity (Prop. res:gcdsparse), which implies our
+      Theorem 1.3(a).
+  - title: "Erdős Problem 243: the Sylvester tail under one-sided rates with iterated logarithms"
+    authors:
+      - "F. E. Çıracıoğlu"
+    id: "https://palomar-registry.org"
+    type: "other"
+    relationship: "background"
+    note: "Independent 2026 Palomar Registry formalization of one-sided iterated-logarithmic rates beyond 1/n."
+  - title: "Erdős Problem #243"
+    contributors:
+      - name: "Thomas F. Bloom"
+        role: "problem-list maintainer"
+    id: "https://www.erdosproblems.com/243"
+    type: "web discussion"
+    relationship: "background"
+    note: "Problem catalog entry and community discussion tracking partial progress on Erdős Problem #243."
+
+related_formalizations:
+  - id: "https://github.com/wcook04/plectis-erdos"
+    relationship: "independent"
+    note: >-
+      Will Cook's independent Lean 4 formalization covering growth-rate rigidity, defect bounds,
+      and cancellation-GCD sparsity for Erdős Problem #243 (among eight Erdős problem programmes).
+  - id: "https://palomar-registry.org"
+    relationship: "independent"
+    note: >-
+      F. E. Çıracıoğlu's independent 2026 Palomar Registry Lean 4 formalization of one-sided
+      iterated-logarithmic rate criteria for Erdős Problem #243.
+  - id: "https://github.com/dionyziuz/proof_harness"
+    relationship: "adapts"
+    note: >-
+      Author's parent repository containing the full exploratory 74-cycle campaign archive and
+      accompanying manuscript; this submission extracts the self-contained CRT-free core into a
+      standalone Palomar Challenge/Solution package with pure-Mathlib classical statements.
+
+status:
+  scope: >-
+    Partial results toward Erdős Problem #243; does NOT resolve the full conjecture. The open
+    core remains sub-exponentially diverging (R_j -> infinity, R_j = o((1+eps)^j)),
+    zero-collision-density, exponentially repelled Egyptian-fraction tails, including both the
+    eventually pairwise-coprime linear-variation branch (Theorem 1.2(b)) and oscillating
+    trajectories with V_n^+ / n -> infinity. All 12 compared headline theorems in Challenge.lean
+    are proved in Solution.lean with zero sorry, zero admit, zero native_decide, and only
+    Lean's three standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "large language models via human-in-the-loop Lean 4 proving harness"
+      framework: "proof_harness (https://github.com/dionyziuz/proof_harness)"
+      tool_setup: >-
+        Exploratory theorem discovery and initial Lean 4 proof synthesis carried out with the
+        author's human-in-the-loop Lean 4 proving harness against leanprover/lean4:v4.35.0-rc2
+        and Mathlib.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local workstation and API inference"
+      prompting_notes: >-
+        Iterative theorem-proving loop guided by human mathematical direction, kernel verification
+        on every cycle, and post-hoc extraction of a minimal CRT-free proof core.
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: >-
+        Human problem formulation, mathematical proof writing, independent audit of every formal
+        statement and hypothesis against classical mathematics, literature comparison, and
+        standalone Challenge/Solution packaging.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    All formal proofs were machine-checked by the Lean 4 kernel (v4.35.0-rc2 / Mathlib,
+    -DwarningAsError=true, standard axioms only). The human author independently audited all
+    statements, complete informal proofs, literature attributions, and scope boundaries.
+
+fidelity:
+  divergences: >-
+    To prevent Mathlib edge-case artifacts during statement auditing: (1) all sequence theorems
+    explicitly require positivity (forall n, 0 < a n), matching the classical statement over
+    positive integers rather than relying on totalized 1/0 = 0 at a 0 = 0; (2) rationality of
+    reciprocal sums is stated directly as real-series convergence to a rational number
+    (exists r : Rat, HasSum (fun n => (1 : Real) / (a n : Real)) (r : Real)), avoiding any
+    ambiguity about the topology on Rat; (3) Theorem 1.2(c) casts the multi-harmonic rate
+    inequality ((k + 1 : Int) - c) * a_{N0+k}^2 <= (k + 1) * a_{N0+k+1} in Int to avoid
+    truncated natural-number subtraction; (4) Theorem 1.5(b) uses classical Int.floor with
+    explicit positive-denominator guards (1 <= Int.floor (...)) rather than Nat.floor,
+    eliminating negative-truncation and 1/0 = 0 artifacts for c < 0.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Edwin Jongsma"
+  notes: >-
+    Author-verified prior to submission: every compared declaration in Challenge.lean was audited
+    for pure-Mathlib classical fidelity, compiled cleanly alongside Solution.lean under
+    leanprover/lean4:v4.35.0-rc2 (-DwarningAsError=true on Solution.lean), checked for exact
+    definitional type equality between Challenge and Solution declarations, verified via
+    #print axioms to depend solely on [propext, Classical.choice, Quot.sound], and scanned for
+    forbidden tokens (sorry, admit, native_decide, unsafe, implemented_by, extern, axiom).
+    No independent external peer review has yet been recorded.
+
+alignment:
+  namespace: "Erdos243"
+  statements:
+    - source: "Theorem 1.2(a) — Sublinear positive variation"
+      lean: "Erdos243.eventually_sylvester_of_sublinear_pos_var"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact pure-Mathlib formalization of liminf V_n^+ / n = 0 forcing eventual Sylvester rigidity."
+    - source: "Theorem 1.2(b) — Linear positive-variation dichotomy"
+      lean: "Erdos243.eventually_sylvester_or_eventually_pairwise_coprime_of_linear_pos_var"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact pure-Mathlib formalization of liminf V_n^+ / n < infinity forcing eventual Sylvester rigidity or an eventually pairwise coprime tail."
+    - source: "Theorem 1.2(c) — Multi-harmonic rate with superpolynomial prefix-LCM overlap"
+      lean: "Erdos243.eventually_sylvester_of_multi_harmonic_rate_and_superpoly_lcm_overlap"
+      module: "Challenge"
+      status: "proved"
+      note: "Uses Mathlib Finset.lcm for prefix LCM and integer-cast multi-harmonic rate inequality."
+    - source: "Theorem 1.3(a) — Zero asymptotic density of non-coprime collisions"
+      lean: "Erdos243.zero_density_collisions_of_rational_sum"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact epsilon-delta density-zero statement (for every D >= 1, eventually D * |C cap [0, j)| < j); also implied by Cook (2026)."
+    - source: "Theorem 1.3(b) — Unconditional divisibility irrationality"
+      lean: "Erdos243.irrational_of_pos_upper_density_dvd"
+      module: "Challenge"
+      status: "proved"
+      note: "Positive upper asymptotic density of {k : d | a_k} for any d >= 2 forces irrationality."
+    - source: "Theorem 1.4(a) — Exponential repulsion dichotomy"
+      lean: "Erdos243.eventually_sylvester_or_exp_repulsion"
+      module: "Challenge"
+      status: "proved"
+      note: "Either eventually Sylvester or |a_{n+1}/a_n^2 - 1| > 1/q^n eventually for every rational q > 1."
+    - source: "Theorem 1.4(b) — Exact-square irrationality"
+      lean: "Erdos243.irrational_of_exact_sq_io"
+      module: "Challenge"
+      status: "proved"
+      note: "a_{n+1} = a_n^2 infinitely often forces irrationality."
+    - source: "Theorem 1.4(c), (1) <-> (2) — Infinitely-often Sylvester step lock-in"
+      lean: "Erdos243.eventually_sylvester_iff_sylvester_step_io"
+      module: "Challenge"
+      status: "proved"
+      note: "Eventual Sylvester rigidity is equivalent to hitting a_{n+1} = a_n^2 - a_n + 1 infinitely often."
+    - source: "Theorem 1.4(c), (1) <-> (3) — Infinitely-often linear-defect lock-in"
+      lean: "Erdos243.eventually_sylvester_iff_linear_defect_io"
+      module: "Challenge"
+      status: "proved"
+      note: "Eventual Sylvester rigidity is equivalent to |a_{n+1} - a_n^2| <= C * a_n infinitely often for some C in Rat."
+    - source: "Theorem 1.5(a) — Aho–Sloane excess divergence dichotomy"
+      lean: "Erdos243.eventually_sylvester_or_aho_excess_sum_tendsto_atTop"
+      module: "Challenge"
+      status: "proved"
+      note: "States existence (and limit-uniqueness) of the Aho–Sloane base alpha > 1 and the excess-sum divergence dichotomy for all N0 >= 0 without custom definitions."
+    - source: "Theorem 1.5(b) — Sharp [1/2, 3/2) floor-shift phase transition (all real c, positive-denominator tails)"
+      lean: "Erdos243.exists_rational_tail_intFloor_add_const_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "Classical Int.floor with explicit 1 <= Int.floor(...) denominator guard."
+    - source: "Theorem 1.5(b) — Sharp [1/2, 3/2) phase transition from n = 0 for all c >= 0"
+      lean: "Erdos243.exists_rational_intFloor_add_const_iff_nonneg"
+      module: "Challenge"
+      status: "proved"
+      note: "Full n >= 0 series for c >= 0 (including c = 0 irrationality for every alpha > 1)."
+
+acknowledgements: >-
+  Built with Lean 4 (v4.35.0-rc2) and Mathlib. Author contact: Edwin Jongsma
+  (marvin@dionyziuz.com).
