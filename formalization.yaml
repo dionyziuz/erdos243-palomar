@@ -9,19 +9,23 @@ project:
     sequence of positive integers with a_n / a_{n-1}^2 -> 1 and rational reciprocal sum, this
     project proves: (1) eventual Sylvester rigidity under sublinear positive variation of the
     inverse product ratio R_j, an eventually-Sylvester vs. eventually-pairwise-coprime dichotomy
-    under linear positive variation, and rigidity under a multi-harmonic one-sided rate with
-    super-J^{c-1} prefix-LCM overlap; (2) zero asymptotic density of non-coprime collisions and,
-    within this a_n / a_{n-1}^2 -> 1 growth regime (with no additional rate or variation
-    hypothesis), irrationality whenever multiples of a fixed d >= 2 have positive upper
-    asymptotic density; (3) an exponential repulsion dichotomy (|a_{n+1}/a_n^2 - 1| > q^{-n}
-    eventually for non-Sylvester rational sequences), irrationality when a_{n+1} = a_n^2
-    infinitely often (within the a_n / a_{n-1}^2 -> 1 regime), and infinitely-often
-    Sylvester-step and linear-defect lock-in equivalences; and (4) an Aho–Sloane excess
-    divergence dichotomy together with a sharp characterization showing that 1/2 <= c < 3/2
-    characterizes exactly those real shifts c for which there exist a base alpha > 1 and cutoff
-    N0 >= 0 yielding a rational positive-denominator floor-shifted reciprocal tail
-    sum_{n >= N0} 1 / floor(alpha^{2^n} + c) (with N0 = 0 automatic for c >= 0). This
-    formalization does not resolve Erdős Problem #243.
+    under linear positive variation, and an irrationality criterion under a multi-harmonic
+    one-sided rate with super-J^{c-1} prefix-LCM overlap (stated in Lean as an implication to
+    eventual Sylvester rigidity, which is excluded by those hypotheses: for c = 0 the rate
+    forces a_{n+1} >= a_n^2 > a_n^2 - a_n + 1, while for c >= 1 an eventual Sylvester tail is
+    pairwise coprime so O_J stabilizes and O_J / J^{c-1} cannot have infinite limsup); (2) for
+    strictly increasing positive-integer sequences with a_n / a_{n-1}^2 -> 1, zero asymptotic
+    density of non-coprime collisions under any rational reciprocal sum and (with no additional
+    rate or variation hypothesis beyond a_n / a_{n-1}^2 -> 1) irrationality whenever multiples of
+    a fixed d >= 2 have positive upper asymptotic density; (3) an exponential repulsion dichotomy
+    (|a_{n+1}/a_n^2 - 1| > q^{-n} eventually for non-Sylvester rational sequences), irrationality
+    when a_{n+1} = a_n^2 infinitely often (within the a_n / a_{n-1}^2 -> 1 regime), and
+    infinitely-often Sylvester-step and linear-defect lock-in equivalences; and (4) an Aho–Sloane
+    excess divergence dichotomy (reformulating the classical Erdős–Straus product-ratio criterion)
+    together with a sharp characterization showing that 1/2 <= c < 3/2 characterizes exactly those
+    real shifts c for which there exist a base alpha > 1 and cutoff N0 >= 0 yielding a rational
+    positive-denominator floor-shifted reciprocal tail sum_{n >= N0} 1 / floor(alpha^{2^n} + c)
+    (with N0 = 0 automatic for c >= 0). This formalization does not resolve Erdős Problem #243.
   authors:
     - "Edwin Jongsma"
   license: "MIT"
@@ -42,13 +46,15 @@ sources:
     note: >-
       Accompanying manuscript (paper/main.tex, paper/main.pdf) developed concurrently with this
       formalization by Edwin Jongsma. First-presented contributions in this selection are the
-      positive-variation criteria and linear-variation coprimality dichotomy (Theorem 1.2(a)–(c)),
-      the exponential repulsion dichotomy, exact-square irrationality corollary, and
-      infinitely-often lock-in equivalences (Theorem 1.4(a)–(c)), the Aho–Sloane excess divergence
-      dichotomy (Theorem 1.5(a)), and the sharp [1/2, 3/2) floor-shift classification
-      (Theorem 1.5(b)). By contrast, Theorem 1.3(a) (Erdos243.zero_density_collisions_of_rational_sum)
-      is already implied by Cook (2026) and is independently proved here via a self-contained
-      prefix-LCM argument (together with its divisibility irrationality corollary, Theorem 1.3(b)).
+      positive-variation criteria, linear-variation coprimality dichotomy, and multi-harmonic
+      overlap irrationality criterion (Theorem 1.2(a)–(c)), the exponential repulsion dichotomy,
+      exact-square irrationality corollary, and infinitely-often lock-in equivalences
+      (Theorem 1.4(a)–(c)), and the sharp [1/2, 3/2) floor-shift classification (Theorem 1.5(b)).
+      Theorem 1.5(a) is a reformulation of the classical Erdős–Straus product-ratio criterion in
+      terms of the Aho–Sloane logarithmic excess (no priority is claimed for that reformulation).
+      Theorem 1.3(a) (Erdos243.zero_density_collisions_of_rational_sum) is already implied by Cook
+      (2026) and is independently proved here via a self-contained prefix-LCM argument (together
+      with its divisibility irrationality corollary, Theorem 1.3(b)).
   - title: "On a point in the theory of vulgar fractions"
     authors:
       - "James Joseph Sylvester"
@@ -157,8 +163,9 @@ sources:
       strict cancellation-GCD sparsity (Proposition 'vanishing relative error makes strict gcd
       changes sparse'), which implies our Theorem 1.3(a)
       (Erdos243.zero_density_collisions_of_rational_sum). This selection independently proves
-      Theorem 1.3(a) via a self-contained prefix-LCM argument, while the first-presented
-      contributions in this selection are Theorems 1.2(a)–(c), 1.4(a)–(c), and 1.5(a)–(b).
+      Theorem 1.3(a) via a self-contained prefix-LCM argument; the first-presented contributions
+      in this selection are Theorems 1.2(a)–(c), 1.4(a)–(c), and 1.5(b), while Theorem 1.5(a)
+      reformulates the classical Erdős–Straus product-ratio criterion.
   - title: "Erdős Problem 243: the Sylvester tail under one-sided rates with iterated logarithms"
     authors:
       - "F. E. Çıracıoğlu"
@@ -285,16 +292,16 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Exact pure-Mathlib formalization of liminf V_n^+ / n < infinity forcing eventual Sylvester rigidity or an eventually pairwise coprime tail."
-    - source: "Theorem 1.2(c) — Multi-harmonic rate with super-J^{c-1} prefix-LCM overlap"
+    - source: "Theorem 1.2(c) — Multi-harmonic rate with super-J^{c-1} prefix-LCM overlap (irrationality criterion)"
       lean: "Erdos243.eventually_sylvester_of_multi_harmonic_rate_and_superpoly_lcm_overlap"
       module: "Challenge"
       status: "proved"
-      note: "Uses Mathlib Finset.lcm for prefix LCM and integer-cast multi-harmonic rate inequality."
-    - source: "Theorem 1.3(a) — Zero asymptotic density of non-coprime collisions"
+      note: "Uses Mathlib Finset.lcm and integer-cast multi-harmonic rate; functions as an irrationality criterion because its hypotheses exclude an eventual Sylvester tail (for c = 0, a_{n+1} >= a_n^2 contradicts Sylvester; for c >= 1, an eventual Sylvester tail is pairwise coprime so O_J stabilizes and limsup O_J / J^{c-1} = infinity fails)."
+    - source: "Theorem 1.3(a) — Zero asymptotic density of non-coprime collisions (within the a_n / a_{n-1}^2 -> 1 regime)"
       lean: "Erdos243.zero_density_collisions_of_rational_sum"
       module: "Challenge"
       status: "proved"
-      note: "Exact epsilon-delta density-zero statement (for every D >= 1, eventually D * |C cap [0, j)| < j); also implied by Cook (2026)."
+      note: "For strictly increasing positive integers with a_n / a_{n-1}^2 -> 1 and rational reciprocal sum, exact epsilon-delta density-zero statement (for every D >= 1, eventually D * |C cap [0, j)| < j); also implied by Cook (2026)."
     - source: "Theorem 1.3(b) — Divisibility irrationality (within the a_n / a_{n-1}^2 -> 1 regime)"
       lean: "Erdos243.irrational_of_pos_upper_density_dvd"
       module: "Challenge"
@@ -320,11 +327,11 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Eventual Sylvester rigidity is equivalent to |a_{n+1} - a_n^2| <= C * a_n infinitely often for some C in Rat."
-    - source: "Theorem 1.5(a) — Aho–Sloane excess divergence dichotomy"
+    - source: "Theorem 1.5(a) — Aho–Sloane excess divergence dichotomy (reformulation of Erdős–Straus)"
       lean: "Erdos243.eventually_sylvester_or_aho_excess_sum_tendsto_atTop"
       module: "Challenge"
       status: "proved"
-      note: "States existence (and limit-uniqueness) of the Aho–Sloane base alpha > 1 and the excess-sum divergence dichotomy for all N0 >= 0 without custom definitions."
+      note: "Reformulates the classical Erdős–Straus product-ratio criterion in terms of the Aho–Sloane base alpha > 1 and logarithmic excess-sum divergence dichotomy for all N0 >= 0 without custom definitions."
     - source: "Theorem 1.5(b) — Sharp [1/2, 3/2) floor-shift phase transition (all real c, positive-denominator tails)"
       lean: "Erdos243.exists_rational_tail_intFloor_add_const_iff"
       module: "Challenge"

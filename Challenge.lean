@@ -19,15 +19,20 @@ Sylvester's recurrence `a_n = a_{n-1}^2 - a_{n-1} + 1`.
 
 **This submission does NOT resolve Erdős Problem #243.** It establishes partial rigidity,
 dichotomy, repulsion, collision-density, and sharp floor-shifted series results:
-1. **Positive-variation rigidity & overlap (Theorems 1.2(a)–(c)):** eventual Sylvester rigidity
-   under sublinear positive variation of `R_j = ∏_{i < j} a_{N0+i}^2 / a_{N0+i+1}`, an
-   eventually-Sylvester vs. eventually-pairwise-coprime dichotomy under linear positive variation,
-   and rigidity under a multi-harmonic one-sided rate with super-`J^{c-1}` prefix-LCM overlap.
-2. **Zero-density collisions & divisibility irrationality (Theorems 1.3(a)–(b)):** asymptotic
-   density zero for non-coprime collisions under any rational sum, and—for strictly increasing
-   positive-integer sequences with `a_n / a_{n-1}^2 → 1` (requiring no further rate or variation
-   hypothesis)—irrationality whenever multiples of a fixed integer `d ≥ 2` have positive upper
-   asymptotic density.
+1. **Positive-variation rigidity & multi-harmonic overlap irrationality (Theorems 1.2(a)–(c)):**
+   eventual Sylvester rigidity under sublinear positive variation of
+   `R_j = ∏_{i < j} a_{N0+i}^2 / a_{N0+i+1}`, an eventually-Sylvester vs. eventually-pairwise-coprime
+   dichotomy under linear positive variation, and an irrationality criterion under a multi-harmonic
+   one-sided rate with super-`J^{c-1}` prefix-LCM overlap (stated as an implication to eventual
+   Sylvester rigidity, which is excluded by those hypotheses: for `c = 0`, `a_{n+1} ≥ a_n^2`
+   contradicts the Sylvester step `a_n^2 - a_n + 1 < a_n^2`, while for `c ≥ 1`, an eventual
+   Sylvester tail is pairwise coprime so `O_J` eventually stabilizes and `O_J / J^{c-1}` cannot
+   have infinite `limsup`).
+2. **Zero-density collisions & divisibility irrationality (Theorems 1.3(a)–(b)):** for strictly
+   increasing positive-integer sequences with `a_n / a_{n-1}^2 → 1`, asymptotic density zero for
+   non-coprime collisions under any rational reciprocal sum, and (requiring no further rate or
+   variation hypothesis beyond `a_n / a_{n-1}^2 → 1`) irrationality whenever multiples of a fixed
+   integer `d ≥ 2` have positive upper asymptotic density.
 3. **Exponential repulsion & infinitely-often lock-in (Theorems 1.4(a)–(c)):** any non-Sylvester
    rational sequence with `a_n / a_{n-1}^2 → 1` satisfies `|a_{n+1} / a_n^2 - 1| > 1 / q^n`
    eventually for every `q > 1`; consequently, within this `a_n / a_{n-1}^2 → 1` growth regime,
@@ -83,10 +88,16 @@ theorem eventually_sylvester_or_eventually_pairwise_coprime_of_linear_pos_var
     (∃ M : ℕ, ∀ j k : ℕ, M ≤ j → j < k → Nat.Coprime (a (N0 + j)) (a (N0 + k))) := by
   sorry
 
-/-- **Theorem 1.2(c) (Multi-harmonic rate with super-`J^{c-1}` prefix-LCM overlap):**
-If `((k + 1) - c) a_{N0+k}^2 ≤ (k + 1) a_{N0+k+1}` for all `k ≥ K0` and the cumulative
-prefix-LCM overlap `O_J = ∏_{k < J} gcd(lcm_{i < k} a_{N0+i}, a_{N0+k})` satisfies
-`limsup_{J → ∞} O_J / J^{c - 1} = ∞`, then rationality forces eventual Sylvester rigidity. -/
+/-- **Theorem 1.2(c) (Multi-harmonic rate with super-`J^{c-1}` prefix-LCM overlap — irrationality criterion):**
+For a strictly increasing positive-integer sequence with `a_n / a_{n-1}^2 → 1`, if
+`((k + 1) - c) a_{N0+k}^2 ≤ (k + 1) a_{N0+k+1}` for all `k ≥ K0` and the cumulative prefix-LCM
+overlap `O_J = ∏_{k < J} gcd(lcm_{i < k} a_{N0+i}, a_{N0+k})` satisfies
+`limsup_{J → ∞} O_J / J^{c - 1} = ∞`, then assuming rationality forces eventual Sylvester rigidity.
+Because those hypotheses exclude an eventual Sylvester tail (for `c = 0`, `a_{n+1} ≥ a_n^2`
+strictly exceeds `a_n^2 - a_n + 1` once `a_n > 1`; for `c ≥ 1`, an eventual Sylvester tail is
+pairwise coprime and the finitely many primes in the prefix before that tail can each contribute at
+most once, so `O_J` stabilizes and `limsup O_J / J^{c-1} = ∞` fails), this implication functions as
+an irrationality criterion ruling out `∑ 1 / a_n ∈ ℚ`. -/
 theorem eventually_sylvester_of_multi_harmonic_rate_and_superpoly_lcm_overlap
     (a : ℕ → ℕ) (ha : StrictMono a) (hpos : ∀ n, 0 < a n)
     (htend : Filter.Tendsto (fun n => (a n : ℝ) / (a (n - 1) : ℝ) ^ 2) Filter.atTop (nhds 1))
@@ -101,8 +112,9 @@ theorem eventually_sylvester_of_multi_harmonic_rate_and_superpoly_lcm_overlap
     ∀ᶠ n in Filter.atTop, a n = a (n - 1) ^ 2 - a (n - 1) + 1 := by
   sorry
 
-/-- **Theorem 1.3(a) (Zero asymptotic density of non-coprime collisions):**
-Under the hypotheses of Erdős #243, the set of collision indices
+/-- **Theorem 1.3(a) (Zero asymptotic density of non-coprime collisions within the `a_n / a_{n-1}^2 → 1` regime):**
+For a strictly increasing sequence `(a_n)` of positive integers with `a_n / a_{n-1}^2 → 1` and
+rational reciprocal sum, the set of collision indices
 `{k : ∃ i < k, gcd(a_{N0+i}, a_{N0+k}) > 1}` has asymptotic density `0`
 (for every `D ≥ 1`, eventually `D * |C ∩ [0, j)| < j`). -/
 theorem zero_density_collisions_of_rational_sum
