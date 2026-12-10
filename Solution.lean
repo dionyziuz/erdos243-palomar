@@ -4418,7 +4418,7 @@ lemma c73_eventually_sylvester_of_tail_eq_inv_pred
     (htend : Filter.Tendsto (fun n => (a n : ℝ) / (a (n - 1) : ℝ) ^ 2) Filter.atTop (nhds 1)) :
     ∃ J2 : ℕ, ∀ k ≥ J2,
       c18_tail_rat a r0 k = 1 / ((a k : ℚ) - 1) →
-        ∀ᶠ n in Filter.atTop, a n = a (n - 1) ^ 2 - a (n - 1) + 1 := by
+        ∀ n ≥ k, a (n + 1) = a n ^ 2 - a n + 1 := by
   rcases c17_quad_sandwich_of_tendsto_one a ha htend with ⟨N1, hN1⟩
   rcases c70_eventually_tail_rat_le_two_div a ha r0 hsum htend 0 with ⟨N2, hN2⟩
   refine ⟨max N1 N2, fun k hk hrk => ?_⟩
@@ -4439,14 +4439,11 @@ lemma c73_eventually_sylvester_of_tail_eq_inv_pred
     induction d with
     | zero => simpa only [add_zero] using hrk
     | succ d ih => exact (hstep (k + d) (by omega) ih).2
-  rw [Filter.eventually_atTop]
-  refine ⟨k + 1, fun n hn => ?_⟩
-  have hprev : k + (n - 1 - k) = n - 1 := by omega
-  have hnext : (n - 1) + 1 = n := by omega
-  have hrm : c18_tail_rat a r0 (n - 1) = 1 / ((a (n - 1) : ℚ) - 1) := by
-    rw [← hprev]; exact htail (n - 1 - k)
-  have heq := (hstep (n - 1) (by omega) hrm).1
-  rwa [hnext] at heq
+  intro n hn
+  have hprev : k + (n - k) = n := by omega
+  have hrm : c18_tail_rat a r0 n = 1 / ((a n : ℚ) - 1) := by
+    rw [← hprev]; exact htail (n - k)
+  exact (hstep n hn hrm).1
 
 def c73_sylDefect (a : ℕ → ℕ) (n : ℕ) : ℤ :=
   (a (n + 1) : ℤ) - ((a n : ℤ) ^ 2 - (a n : ℤ) + 1)
@@ -4660,7 +4657,10 @@ private lemma c73_eventually_sylvester_or_defect_exp_repulsion
         rw [← Rat.num_div_den (c18_tail_rat a r0 (1 + j))]
         field_simp
         linarith
-      exact hsyl (hJ2 (1 + j) hj2 hr_eq)
+      exact hsyl (Filter.eventually_atTop.mpr ⟨1 + j + 1, fun m hm => by
+        have hm1 : (m - 1) + 1 = m := by omega
+        have heq := hJ2 (1 + j) hj2 hr_eq (m - 1) (by omega)
+        rwa [hm1] at heq⟩)
     have hbd_nat : a (1 + j) * a (1 + j + 1) ≤
         9 * y0 * ((c73_sylDefect a (1 + j)).natAbs + 1) * c67_prefixLcm a 1 j := by
       have h1 := hJ1 j hj1

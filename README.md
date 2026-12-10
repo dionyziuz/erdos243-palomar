@@ -11,9 +11,9 @@ Machine-checked Lean 4 (`v4.35.0-rc2`) and Mathlib formalization packaged for th
 1. **Positive-Variation Rigidity, Coprimality Dichotomy, and Multi-Harmonic Overlap (Theorems 1.2(a)–(c)):**
    - `Erdos243.eventually_sylvester_of_sublinear_pos_var`: Sublinear positive variation ($\liminf_{n \to \infty} V_n^+ / n = 0$) of the inverse product ratio $R_j = \prod_{i < j} a_{N_0+i}^2 / a_{N_0+i+1}$ forces eventual Sylvester rigidity.
    - `Erdos243.eventually_sylvester_or_eventually_pairwise_coprime_of_linear_pos_var`: Linear positive variation ($\liminf_{n \to \infty} V_n^+ / n < \infty$) implies either eventual Sylvester rigidity or an eventually pairwise coprime tail.
-   - `Erdos243.eventually_sylvester_of_multi_harmonic_rate_and_superpoly_lcm_overlap`: Multi-harmonic one-sided rate $((k + 1) - c) a_{N_0+k}^2 \le (k + 1) a_{N_0+k+1}$ with superpolynomial prefix-LCM overlap forces eventual Sylvester rigidity.
+   - `Erdos243.eventually_sylvester_of_multi_harmonic_rate_and_superpoly_lcm_overlap`: Multi-harmonic one-sided rate $((k + 1) - c) a_{N_0+k}^2 \le (k + 1) a_{N_0+k+1}$ with super-$J^{c-1}$ prefix-LCM overlap forces eventual Sylvester rigidity.
 2. **Zero-Density Non-Coprime Collisions and Divisibility Irrationality (Theorems 1.3(a)–(b)):**
-   - `Erdos243.zero_density_collisions_of_rational_sum`: Non-coprime collisions $\{k : \exists i < k,\; \gcd(a_{N_0+i}, a_{N_0+k}) > 1\}$ have asymptotic density $0$ for any rational reciprocal sum (also implied by Cook 2026, Prop. `res:gcdsparse`; included for its self-contained prefix-LCM proof).
+   - `Erdos243.zero_density_collisions_of_rational_sum`: Non-coprime collisions $\{k : \exists i < k,\; \gcd(a_{N_0+i}, a_{N_0+k}) > 1\}$ have asymptotic density $0$ for any rational reciprocal sum (also implied by Cook 2026, Proposition *"vanishing relative error makes strict gcd changes sparse"*; included for its self-contained prefix-LCM proof).
    - `Erdos243.irrational_of_pos_upper_density_dvd`: If multiples of any fixed integer $d \ge 2$ have positive upper asymptotic density, then $\sum_{n=0}^{\infty} 1/a_n \notin \mathbb{Q}$.
 3. **Exponential Repulsion and Infinitely-Often Lock-In (Theorems 1.4(a)–(c)):**
    - `Erdos243.eventually_sylvester_or_exp_repulsion`: Any non-Sylvester rational sequence must eventually satisfy $|a_{n+1}/a_n^2 - 1| > q^{-n}$ for every rational $q > 1$.
@@ -27,14 +27,15 @@ Machine-checked Lean 4 (`v4.35.0-rc2`) and Mathlib formalization packaged for th
 
 ## Relation to Prior Work
 
-- **Classical foundations:** Erdős–Straus (1964), Erdős–Graham (1980), Badea (1987, 1993), Aho–Sloane (1973), Vardi (1991).
+- **Classical foundations:** Sylvester (1880), Erdős–Straus (1964), Erdős (1975), Erdős–Graham (1980), Sándor (1984), Badea (1987, 1993), Aho–Sloane (1973), Vardi (1991), Kovač–Tao (2025).
 - **Recent work (2025–2026):**
-  - **Koizumi (2025/2026, arXiv:2504.05933):** proves single-step absorption (Lemma 13) and countability of exceptional bases $\alpha > 1$ for Type 2 irrationality of $\lfloor \alpha^{2^n} \rfloor$ (Theorem 4). Our Theorem 1.5(b) unconditionally proves irrationality for all $\alpha > 1$ at $c = 0$ and determines the exact rationalizable shift interval $[1/2, 3/2)$.
-  - **Cook (2026, `wcook04/plectis-erdos`):** proves growth-rate rigidity, bounded negative defect, double-logarithmic defect bounds, and cancellation-GCD sparsity (which implies Theorem 1.3(a)).
-  - **Çıracıoğlu (2026, Palomar Registry):** formalizes one-sided iterated-logarithmic rates beyond $1/n$.
+  - **Koizumi (2025/2026, *Integers* 26 #A28, arXiv:2504.05933):** proves single-step absorption (Lemma 13) and countability of exceptional bases $\alpha > 1$ for Type 2 irrationality of $\lfloor \alpha^{2^n} \rfloor$ (Theorem 4). Our Theorem 1.5(b) unconditionally proves irrationality for all $\alpha > 1$ at $c = 0$ and determines the exact rationalizable shift interval $[1/2, 3/2)$.
+  - **Cook (2026, [`wcook04/plectis-erdos`](https://github.com/wcook04/plectis-erdos/tree/a501de956765730ba4e6c9ad284e6d65855d533a/paper/243)):** proves growth-rate rigidity, bounded negative defect, double-logarithmic defect bounds, and cancellation-GCD sparsity (which implies Theorem 1.3(a)).
+  - **Çıracıoğlu (2026, [PALOMAR-2026-11-29-000052](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000052)):** formalizes one-sided iterated-logarithmic rates beyond $1/n$.
 
 ## Repository Structure & Verification
 
+### Palomar Registry Formalization (Repository Root)
 - `Challenge.lean`: Pure-Mathlib statement surface (zero custom definitions, `< 300` lines, Lean 4 `module` system, `Int.floor` positive-denominator guards, explicit `∀ n, 0 < a n`).
 - `Solution.lean`: Self-contained, `sorry`-free Lean 4 `module` proving all twelve `Challenge.lean` theorems using only `[propext, Quot.sound, Classical.choice]`.
 - `comparator.json`: Comparator configuration naming all twelve compared declarations and restricting permitted axioms to `["propext", "Quot.sound", "Classical.choice"]`.
@@ -42,16 +43,27 @@ Machine-checked Lean 4 (`v4.35.0-rc2`) and Mathlib formalization packaged for th
 - `lean-toolchain`, `lakefile.toml`, `lake-manifest.json`: Pinned build (`leanprover/lean4:v4.35.0-rc2`, Mathlib rev `065356127b1dc0016f66b7283ce0ce2c4055aa55`).
 - `LICENSE`: MIT License.
 
+### Accompanying arXiv Manuscript (`paper/`)
+- `paper/main.tex` and `paper/main.pdf`: Complete 16-page LaTeX manuscript and compiled PDF with full human proofs for all results.
+- `paper/erdos243_arxiv.tar.gz`: Ready-to-upload 6-file arXiv source bundle.
+- `paper/anc/Erdos243Core.lean`, `paper/anc/StatementCheck.lean`, and pinned Lake files (`lean-toolchain`, `lakefile.toml`, `lake-manifest.json`): Summarized CRT-free Lean 4 `module` formalization (`225` declarations, `28` public theorems) matching Table 1 of the manuscript 1-to-1.
+
+The full 74-cycle exploratory proving archive (`verified_proofs/Erdos243SylvesterBounds.lean`, `528` declarations) remains preserved in [`dionyziuz/proof_harness`](https://github.com/dionyziuz/proof_harness).
+
 ### Local Build
 
 ```bash
+# Build Palomar Challenge & Solution (root)
 lake exe cache get
 lake build Challenge Solution
+
+# Build arXiv ancillary Lean core & independent statement checker
+cd paper/anc && lake exe cache get && lake build
 ```
 
 ## AI-Assistance Disclosure
 
-Exploratory theorem discovery and initial Lean 4 proof synthesis used the author's human-in-the-loop Lean 4 proving harness (`https://github.com/dionyziuz/proof_harness`) powered by large language models. Every formal proof is machine-checked by the Lean 4 kernel (`v4.35.0-rc2` / Mathlib, `-DwarningAsError=true`, standard axioms only), and all mathematical statements, informal proofs, literature comparisons, and scope limits were independently audited by the human author.
+Exploratory theorem discovery and initial Lean 4 proof synthesis used the author's human-in-the-loop Lean 4 proving harness (`https://github.com/dionyziuz/proof_harness`) powered by large language models. Every formal proof is machine-checked by the Lean 4 kernel (`v4.35.0-rc2` / Mathlib, zero errors and zero warnings, standard axioms only), and all mathematical statements, informal proofs, literature comparisons, and scope limits were independently audited by the human author.
 
 ## License
 

@@ -10,7 +10,7 @@ project:
     project proves: (1) eventual Sylvester rigidity under sublinear positive variation of the
     inverse product ratio R_j, an eventually-Sylvester vs. eventually-pairwise-coprime dichotomy
     under linear positive variation, and rigidity under a multi-harmonic one-sided rate with
-    superpolynomial prefix-LCM overlap; (2) zero asymptotic density of non-coprime collisions and
+    super-J^{c-1} prefix-LCM overlap; (2) zero asymptotic density of non-coprime collisions and
     an unconditional divisibility irrationality corollary; (3) an exponential repulsion dichotomy
     (|a_{n+1}/a_n^2 - 1| > q^{-n} eventually for non-Sylvester rational sequences), exact-square
     irrationality, and infinitely-often Sylvester-step and linear-defect lock-in equivalences; and
@@ -32,17 +32,48 @@ sources:
   - title: "Positive Variation, Exponential Repulsion, and Sharp Aho–Sloane Phase Transitions for Erdős Problem #243"
     authors:
       - "Edwin Jongsma"
-    id: "https://github.com/dionyziuz/proof_harness"
+    id: "https://github.com/dionyziuz/erdos243-palomar"
     type: "original-proof"
     relationship: "other"
     note: >-
       Original partial results toward Erdős Problem #243 developed concurrently with the
-      accompanying manuscript by Edwin Jongsma. Novelty relative to the open literature is
-      claimed only for the specific positive-variation criteria and linear-variation coprimality
-      dichotomy (Theorem 1.2), the exponential repulsion dichotomy and infinitely-often
-      linear-defect lock-in (Theorem 1.4), and the sharp [1/2, 3/2) floor-shift classification
-      (Theorem 1.5(b)); Theorem 1.3(a) is already implied by Cook (2026) and is included for its
-      self-contained prefix-LCM proof and explicit divisibility corollary.
+      accompanying manuscript (paper/main.tex, paper/main.pdf) by Edwin Jongsma. Novelty relative
+      to the open literature is claimed only for the specific positive-variation criteria and
+      linear-variation coprimality dichotomy (Theorem 1.2), the exponential repulsion dichotomy
+      and infinitely-often linear-defect lock-in (Theorem 1.4), and the sharp [1/2, 3/2)
+      floor-shift classification (Theorem 1.5(b)); Theorem 1.3(a) is already implied by Cook
+      (2026) and is included for its self-contained prefix-LCM proof and explicit divisibility
+      corollary.
+  - title: "On a point in the theory of vulgar fractions"
+    authors:
+      - "James Joseph Sylvester"
+    id: "Amer. J. Math. 3 (1880), no. 4, 332–335"
+    type: "paper"
+    relationship: "background"
+    note: "Introduces Sylvester's sequence and its greedy Egyptian-fraction expansion."
+  - title: "Some problems and results on the irrationality of the sum of infinite series"
+    authors:
+      - "Paul Erdős"
+    id: "J. Math. Sci. 10 (1975), 1–7"
+    type: "paper"
+    relationship: "background"
+    note: "Introduces irrationality sequences and proves 2^{2^n} is an irrationality sequence."
+  - title: "Some classes of irrational numbers"
+    authors:
+      - "József Sándor"
+    id: "Studia Univ. Babeş-Bolyai Math. 29 (1984), 3–12"
+    type: "paper"
+    relationship: "background"
+    note: "Direct precursor to Badea's super-Sylvester irrationality criteria."
+  - title: "On several irrationality problems for Ahmes series"
+    authors:
+      - "Vjekoslav Kovač"
+      - "Terence Tao"
+    id: "arXiv:2406.17593"
+    location: "Acta Math. Hungar. 175 (2025), 572–608"
+    type: "paper"
+    relationship: "background"
+    note: "Broader irrationality and probabilistic results for Ahmes series."
   - title: "Old and New Problems and Results in Combinatorial Number Theory"
     authors:
       - "Paul Erdős"
@@ -101,23 +132,32 @@ sources:
       exceptional bases alpha > 1 for Type 2 irrationality of floor(alpha^{2^n}) form a countable
       set (Theorem 4). Our Theorem 1.5(b) unconditionally proves irrationality for all alpha > 1
       at c = 0 and determines the exact rationalizable shift interval [1/2, 3/2).
-  - title: "Reciprocal sums and the Sylvester recurrence for Erdős Problem 243; Reciprocal tail reasoning surface for Erdős Problem 243"
+  - title: "Reciprocal sums and the Sylvester recurrence for Erdős Problem 243"
     authors:
       - "Will Cook"
-    id: "https://github.com/wcook04/plectis-erdos"
+    id: "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/243/erdos-243-reciprocal-tail-rigidity.pdf"
     type: "paper"
     relationship: "background"
     note: >-
-      Preprints (2026) proving sharp growth-rate rigidity, bounded negative defect, double-logarithmic
-      defect bounds, and cancellation-GCD sparsity (Prop. res:gcdsparse), which implies our
-      Theorem 1.3(a).
+      Preprint (September 2026) proving sharp one-sided and two-sided growth-rate rigidity for
+      Erdős Problem #243.
+  - title: "Reciprocal tail reasoning surface for Erdős Problem 243"
+    authors:
+      - "Will Cook"
+    id: "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/243/erdos243-reciprocal-tail-reasoning-surface.pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Preprint (2026) proving bounded negative defect, double-logarithmic defect bounds, and
+      strict cancellation-GCD sparsity (Proposition 'vanishing relative error makes strict gcd
+      changes sparse'), which implies our Theorem 1.3(a).
   - title: "Erdős Problem 243: the Sylvester tail under one-sided rates with iterated logarithms"
     authors:
       - "F. E. Çıracıoğlu"
-    id: "https://palomar-registry.org"
+    id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000052"
     type: "other"
     relationship: "background"
-    note: "Independent 2026 Palomar Registry formalization of one-sided iterated-logarithmic rates beyond 1/n."
+    note: "Independent 2026 Palomar Registry formalization (PALOMAR-2026-11-29-000052) of one-sided iterated-logarithmic rates beyond 1/n."
   - title: "Erdős Problem #243"
     contributors:
       - name: "Thomas F. Bloom"
@@ -133,17 +173,19 @@ related_formalizations:
     note: >-
       Will Cook's independent Lean 4 formalization covering growth-rate rigidity, defect bounds,
       and cancellation-GCD sparsity for Erdős Problem #243 (among eight Erdős problem programmes).
-  - id: "https://palomar-registry.org"
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000052"
     relationship: "independent"
     note: >-
-      F. E. Çıracıoğlu's independent 2026 Palomar Registry Lean 4 formalization of one-sided
-      iterated-logarithmic rate criteria for Erdős Problem #243.
+      F. E. Çıracıoğlu's independent 2026 Palomar Registry Lean 4 formalization
+      (PALOMAR-2026-11-29-000052) of one-sided iterated-logarithmic rate criteria for Erdős
+      Problem #243.
   - id: "https://github.com/dionyziuz/proof_harness"
     relationship: "adapts"
     note: >-
-      Author's parent repository containing the full exploratory 74-cycle campaign archive and
-      accompanying manuscript; this submission extracts the self-contained CRT-free core into a
-      standalone Palomar Challenge/Solution package with pure-Mathlib classical statements.
+      Author's proving-harness repository preserving the full exploratory 74-cycle campaign
+      archive (verified_proofs/Erdos243SylvesterBounds.lean); this dedicated repository hosts the
+      self-contained CRT-free Palomar Challenge/Solution formalization and accompanying arXiv
+      manuscript (paper/).
 
 status:
   scope: >-
@@ -193,8 +235,8 @@ automation:
   spend_usd: "not tracked"
   notes: >-
     All formal proofs were machine-checked by the Lean 4 kernel (v4.35.0-rc2 / Mathlib,
-    -DwarningAsError=true, standard axioms only). The human author independently audited all
-    statements, complete informal proofs, literature attributions, and scope boundaries.
+    zero errors and zero warnings, standard axioms only). The human author independently audited
+    all statements, complete informal proofs, literature attributions, and scope boundaries.
 
 fidelity:
   divergences: >-
@@ -216,8 +258,8 @@ review:
   notes: >-
     Author-verified prior to submission: every compared declaration in Challenge.lean was audited
     for pure-Mathlib classical fidelity, compiled cleanly alongside Solution.lean under
-    leanprover/lean4:v4.35.0-rc2 (-DwarningAsError=true on Solution.lean), checked for exact
-    definitional type equality between Challenge and Solution declarations, verified via
+    leanprover/lean4:v4.35.0-rc2 (zero errors and zero warnings on Solution.lean), checked for
+    exact definitional type equality between Challenge and Solution declarations, verified via
     #print axioms to depend solely on [propext, Classical.choice, Quot.sound], and scanned for
     forbidden tokens (sorry, admit, native_decide, unsafe, implemented_by, extern, axiom).
     No independent external peer review has yet been recorded.
@@ -235,7 +277,7 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Exact pure-Mathlib formalization of liminf V_n^+ / n < infinity forcing eventual Sylvester rigidity or an eventually pairwise coprime tail."
-    - source: "Theorem 1.2(c) — Multi-harmonic rate with superpolynomial prefix-LCM overlap"
+    - source: "Theorem 1.2(c) — Multi-harmonic rate with super-J^{c-1} prefix-LCM overlap"
       lean: "Erdos243.eventually_sylvester_of_multi_harmonic_rate_and_superpoly_lcm_overlap"
       module: "Challenge"
       status: "proved"
