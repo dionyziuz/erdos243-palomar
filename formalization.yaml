@@ -10,14 +10,18 @@ project:
     project proves: (1) eventual Sylvester rigidity under sublinear positive variation of the
     inverse product ratio R_j, an eventually-Sylvester vs. eventually-pairwise-coprime dichotomy
     under linear positive variation, and rigidity under a multi-harmonic one-sided rate with
-    super-J^{c-1} prefix-LCM overlap; (2) zero asymptotic density of non-coprime collisions and
-    an unconditional divisibility irrationality corollary; (3) an exponential repulsion dichotomy
-    (|a_{n+1}/a_n^2 - 1| > q^{-n} eventually for non-Sylvester rational sequences), exact-square
-    irrationality, and infinitely-often Sylvester-step and linear-defect lock-in equivalences; and
-    (4) an Aho–Sloane excess divergence dichotomy together with a sharp characterization showing
-    that a base alpha > 1 yields a rational positive-denominator floor-shifted reciprocal tail
-    sum_{n >= N0} 1 / floor(alpha^{2^n} + c) if and only if 1/2 <= c < 3/2 (with N0 = 0 automatic
-    for c >= 0). This formalization does not resolve Erdős Problem #243.
+    super-J^{c-1} prefix-LCM overlap; (2) zero asymptotic density of non-coprime collisions and,
+    within this a_n / a_{n-1}^2 -> 1 growth regime (with no additional rate or variation
+    hypothesis), irrationality whenever multiples of a fixed d >= 2 have positive upper
+    asymptotic density; (3) an exponential repulsion dichotomy (|a_{n+1}/a_n^2 - 1| > q^{-n}
+    eventually for non-Sylvester rational sequences), irrationality when a_{n+1} = a_n^2
+    infinitely often (within the a_n / a_{n-1}^2 -> 1 regime), and infinitely-often
+    Sylvester-step and linear-defect lock-in equivalences; and (4) an Aho–Sloane excess
+    divergence dichotomy together with a sharp characterization showing that 1/2 <= c < 3/2
+    characterizes exactly those real shifts c for which there exist a base alpha > 1 and cutoff
+    N0 >= 0 yielding a rational positive-denominator floor-shifted reciprocal tail
+    sum_{n >= N0} 1 / floor(alpha^{2^n} + c) (with N0 = 0 automatic for c >= 0). This
+    formalization does not resolve Erdős Problem #243.
   authors:
     - "Edwin Jongsma"
   license: "MIT"
@@ -33,17 +37,18 @@ sources:
     authors:
       - "Edwin Jongsma"
     id: "https://github.com/dionyziuz/erdos243-palomar"
-    type: "original-proof"
-    relationship: "other"
+    type: "paper"
+    relationship: "formalizes"
     note: >-
-      Original partial results toward Erdős Problem #243 developed concurrently with the
-      accompanying manuscript (paper/main.tex, paper/main.pdf) by Edwin Jongsma. Novelty relative
-      to the open literature is claimed only for the specific positive-variation criteria and
-      linear-variation coprimality dichotomy (Theorem 1.2), the exponential repulsion dichotomy
-      and infinitely-often linear-defect lock-in (Theorem 1.4), and the sharp [1/2, 3/2)
-      floor-shift classification (Theorem 1.5(b)); Theorem 1.3(a) is already implied by Cook
-      (2026) and is included for its self-contained prefix-LCM proof and explicit divisibility
-      corollary.
+      Accompanying manuscript (paper/main.tex, paper/main.pdf) developed concurrently with this
+      formalization by Edwin Jongsma. First-presented contributions in this selection are the
+      positive-variation criteria and linear-variation coprimality dichotomy (Theorem 1.2(a)–(c)),
+      the exponential repulsion dichotomy, exact-square irrationality corollary, and
+      infinitely-often lock-in equivalences (Theorem 1.4(a)–(c)), the Aho–Sloane excess divergence
+      dichotomy (Theorem 1.5(a)), and the sharp [1/2, 3/2) floor-shift classification
+      (Theorem 1.5(b)). By contrast, Theorem 1.3(a) (Erdos243.zero_density_collisions_of_rational_sum)
+      is already implied by Cook (2026) and is independently proved here via a self-contained
+      prefix-LCM argument (together with its divisibility irrationality corollary, Theorem 1.3(b)).
   - title: "On a point in the theory of vulgar fractions"
     authors:
       - "James Joseph Sylvester"
@@ -146,11 +151,14 @@ sources:
       - "Will Cook"
     id: "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/243/erdos243-reciprocal-tail-reasoning-surface.pdf"
     type: "paper"
-    relationship: "background"
+    relationship: "independently-proves"
     note: >-
       Preprint (2026) proving bounded negative defect, double-logarithmic defect bounds, and
       strict cancellation-GCD sparsity (Proposition 'vanishing relative error makes strict gcd
-      changes sparse'), which implies our Theorem 1.3(a).
+      changes sparse'), which implies our Theorem 1.3(a)
+      (Erdos243.zero_density_collisions_of_rational_sum). This selection independently proves
+      Theorem 1.3(a) via a self-contained prefix-LCM argument, while the first-presented
+      contributions in this selection are Theorems 1.2(a)–(c), 1.4(a)–(c), and 1.5(a)–(b).
   - title: "Erdős Problem 243: the Sylvester tail under one-sided rates with iterated logarithms"
     authors:
       - "F. E. Çıracıoğlu"
@@ -287,21 +295,21 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Exact epsilon-delta density-zero statement (for every D >= 1, eventually D * |C cap [0, j)| < j); also implied by Cook (2026)."
-    - source: "Theorem 1.3(b) — Unconditional divisibility irrationality"
+    - source: "Theorem 1.3(b) — Divisibility irrationality (within the a_n / a_{n-1}^2 -> 1 regime)"
       lean: "Erdos243.irrational_of_pos_upper_density_dvd"
       module: "Challenge"
       status: "proved"
-      note: "Positive upper asymptotic density of {k : d | a_k} for any d >= 2 forces irrationality."
+      note: "For strictly increasing positive integers with a_n / a_{n-1}^2 -> 1, positive upper asymptotic density of {k : d | a_k} for any d >= 2 forces irrationality (requiring no further rate or variation assumption beyond the Erdős #243 growth limit)."
     - source: "Theorem 1.4(a) — Exponential repulsion dichotomy"
       lean: "Erdos243.eventually_sylvester_or_exp_repulsion"
       module: "Challenge"
       status: "proved"
       note: "Either eventually Sylvester or |a_{n+1}/a_n^2 - 1| > 1/q^n eventually for every rational q > 1."
-    - source: "Theorem 1.4(b) — Exact-square irrationality"
+    - source: "Theorem 1.4(b) — Exact-square irrationality (within the a_n / a_{n-1}^2 -> 1 regime)"
       lean: "Erdos243.irrational_of_exact_sq_io"
       module: "Challenge"
       status: "proved"
-      note: "a_{n+1} = a_n^2 infinitely often forces irrationality."
+      note: "For strictly increasing positive integers with a_n / a_{n-1}^2 -> 1, hitting a_{n+1} = a_n^2 infinitely often forces irrationality."
     - source: "Theorem 1.4(c), (1) <-> (2) — Infinitely-often Sylvester step lock-in"
       lean: "Erdos243.eventually_sylvester_iff_sylvester_step_io"
       module: "Challenge"

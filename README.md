@@ -14,10 +14,10 @@ Machine-checked Lean 4 (`v4.35.0-rc2`) and Mathlib formalization packaged for th
    - `Erdos243.eventually_sylvester_of_multi_harmonic_rate_and_superpoly_lcm_overlap`: Multi-harmonic one-sided rate $((k + 1) - c) a_{N_0+k}^2 \le (k + 1) a_{N_0+k+1}$ with super-$J^{c-1}$ prefix-LCM overlap forces eventual Sylvester rigidity.
 2. **Zero-Density Non-Coprime Collisions and Divisibility Irrationality (Theorems 1.3(a)–(b)):**
    - `Erdos243.zero_density_collisions_of_rational_sum`: Non-coprime collisions $\{k : \exists i < k,\; \gcd(a_{N_0+i}, a_{N_0+k}) > 1\}$ have asymptotic density $0$ for any rational reciprocal sum (also implied by Cook 2026, Proposition *"vanishing relative error makes strict gcd changes sparse"*; included for its self-contained prefix-LCM proof).
-   - `Erdos243.irrational_of_pos_upper_density_dvd`: If multiples of any fixed integer $d \ge 2$ have positive upper asymptotic density, then $\sum_{n=0}^{\infty} 1/a_n \notin \mathbb{Q}$.
+   - `Erdos243.irrational_of_pos_upper_density_dvd`: For strictly increasing positive-integer sequences with $a_n / a_{n-1}^2 \to 1$, if multiples of any fixed integer $d \ge 2$ have positive upper asymptotic density, then $\sum_{n=0}^{\infty} 1/a_n \notin \mathbb{Q}$ (requiring no further rate or variation assumption beyond the Erdős #243 growth limit).
 3. **Exponential Repulsion and Infinitely-Often Lock-In (Theorems 1.4(a)–(c)):**
-   - `Erdos243.eventually_sylvester_or_exp_repulsion`: Any non-Sylvester rational sequence must eventually satisfy $|a_{n+1}/a_n^2 - 1| > q^{-n}$ for every rational $q > 1$.
-   - `Erdos243.irrational_of_exact_sq_io`: Hitting $a_{n+1} = a_n^2$ infinitely often forces irrationality.
+   - `Erdos243.eventually_sylvester_or_exp_repulsion`: Any non-Sylvester rational sequence with $a_n / a_{n-1}^2 \to 1$ must eventually satisfy $|a_{n+1}/a_n^2 - 1| > q^{-n}$ for every rational $q > 1$.
+   - `Erdos243.irrational_of_exact_sq_io`: For strictly increasing positive-integer sequences with $a_n / a_{n-1}^2 \to 1$, hitting $a_{n+1} = a_n^2$ infinitely often forces irrationality.
    - `Erdos243.eventually_sylvester_iff_sylvester_step_io` and `Erdos243.eventually_sylvester_iff_linear_defect_io`: Under rationality, eventual Sylvester rigidity is equivalent to hitting $a_{n+1} = a_n^2 - a_n + 1$ infinitely often, and equivalent to $|a_{n+1} - a_n^2| \le C a_n$ infinitely often for some $C \in \mathbb{Q}$.
 4. **Aho–Sloane Excess Divergence and Sharp $[1/2, 3/2)$ Floor-Shift Transition (Theorems 1.5(a)–(b)):**
    - `Erdos243.eventually_sylvester_or_aho_excess_sum_tendsto_atTop`: Existence of the Aho–Sloane base $\alpha > 1$ and divergence of $\sum_{k=0}^{j-1} \log(a_{N_0+k} / \alpha^{2^{N_0+k}}) \to +\infty$ for any non-Sylvester rational sequence.

@@ -24,18 +24,22 @@ dichotomy, repulsion, collision-density, and sharp floor-shifted series results:
    eventually-Sylvester vs. eventually-pairwise-coprime dichotomy under linear positive variation,
    and rigidity under a multi-harmonic one-sided rate with super-`J^{c-1}` prefix-LCM overlap.
 2. **Zero-density collisions & divisibility irrationality (Theorems 1.3(a)–(b)):** asymptotic
-   density zero for non-coprime collisions under any rational sum, and unconditional irrationality
-   when multiples of a fixed integer `d ≥ 2` have positive upper asymptotic density.
+   density zero for non-coprime collisions under any rational sum, and—for strictly increasing
+   positive-integer sequences with `a_n / a_{n-1}^2 → 1` (requiring no further rate or variation
+   hypothesis)—irrationality whenever multiples of a fixed integer `d ≥ 2` have positive upper
+   asymptotic density.
 3. **Exponential repulsion & infinitely-often lock-in (Theorems 1.4(a)–(c)):** any non-Sylvester
-   rational sequence satisfies `|a_{n+1} / a_n^2 - 1| > 1 / q^n` eventually for every `q > 1`;
-   consequently `a_{n+1} = a_n^2` infinitely often forces irrationality, and eventual Sylvester
-   rigidity is equivalent to hitting `a_{n+1} = a_n^2 - a_n + 1` or `|a_{n+1} - a_n^2| ≤ C a_n`
-   infinitely often.
+   rational sequence with `a_n / a_{n-1}^2 → 1` satisfies `|a_{n+1} / a_n^2 - 1| > 1 / q^n`
+   eventually for every `q > 1`; consequently, within this `a_n / a_{n-1}^2 → 1` growth regime,
+   `a_{n+1} = a_n^2` infinitely often forces irrationality, and eventual Sylvester rigidity is
+   equivalent to hitting `a_{n+1} = a_n^2 - a_n + 1` or `|a_{n+1} - a_n^2| ≤ C a_n` infinitely
+   often.
 4. **Aho–Sloane divergence & sharp `[1/2, 3/2)` floor-shift transition (Theorems 1.5(a)–(b)):**
    divergence of the Aho–Sloane excess sum for non-Sylvester rational sequences, and an exact
-   characterization showing that a doubly-exponential base `α > 1` yields a rational
-   positive-denominator floor-shifted reciprocal tail `∑_{n ≥ N0} 1 / ⌊α^(2^n) + c⌋` if and only
-   if `1/2 ≤ c < 3/2` (with `N0 = 0` automatic for all `c ≥ 0`).
+   characterization showing that `1/2 ≤ c < 3/2` characterizes exactly those real shifts `c` for
+   which there exist a doubly-exponential base `α > 1` and cutoff `N0 : ℕ` yielding a rational
+   positive-denominator floor-shifted reciprocal tail `∑_{n ≥ N0} 1 / ⌊α^(2^n) + c⌋` (with
+   `N0 = 0` automatic for all `c ≥ 0`).
 
 Every sequence theorem includes explicit positivity `(hpos : ∀ n, 0 < a n)`, rationality is
 stated directly via real series convergence `∃ r : ℚ, HasSum (fun n => (1 : ℝ) / (a n : ℝ)) (r : ℝ)`
@@ -111,9 +115,11 @@ theorem zero_density_collisions_of_rational_sum
         (fun k => ∃ i < k, ¬ Nat.Coprime (a (N0 + i)) (a (N0 + k)))).card < j := by
   sorry
 
-/-- **Theorem 1.3(b) (Unconditional divisibility irrationality):**
-If there exists an integer `d ≥ 2` such that `{k : d ∣ a_k}` has positive upper asymptotic
-density (bounded below by `1 / D`), then `∑_{n=0}^∞ 1 / a_n ∉ ℚ`. -/
+/-- **Theorem 1.3(b) (Divisibility irrationality within the `a_n / a_{n-1}^2 → 1` regime):**
+For a strictly increasing sequence `(a_n)` of positive integers with `a_n / a_{n-1}^2 → 1`, if there
+exists an integer `d ≥ 2` such that `{k : d ∣ a_k}` has positive upper asymptotic density (bounded
+below by `1 / D`), then `∑_{n=0}^∞ 1 / a_n ∉ ℚ` (requiring no further rate or variation assumption
+beyond the Erdős #243 growth limit). -/
 theorem irrational_of_pos_upper_density_dvd
     (a : ℕ → ℕ) (ha : StrictMono a) (hpos : ∀ n, 0 < a n)
     (htend : Filter.Tendsto (fun n => (a n : ℝ) / (a (n - 1) : ℝ) ^ 2) Filter.atTop (nhds 1))
@@ -134,8 +140,9 @@ theorem eventually_sylvester_or_exp_repulsion
       (1 : ℚ) / q ^ n < |(a (n + 1) : ℚ) / (a n : ℚ) ^ 2 - 1|) := by
   sorry
 
-/-- **Theorem 1.4(b) (Exact-square irrationality):**
-If `a_{n+1} = a_n^2` for infinitely many `n`, then `∑_{n=0}^∞ 1 / a_n ∉ ℚ`. -/
+/-- **Theorem 1.4(b) (Exact-square irrationality within the `a_n / a_{n-1}^2 → 1` regime):**
+For a strictly increasing sequence `(a_n)` of positive integers with `a_n / a_{n-1}^2 → 1`, if
+`a_{n+1} = a_n^2` for infinitely many `n`, then `∑_{n=0}^∞ 1 / a_n ∉ ℚ`. -/
 theorem irrational_of_exact_sq_io
     (a : ℕ → ℕ) (ha : StrictMono a) (hpos : ∀ n, 0 < a n)
     (htend : Filter.Tendsto (fun n => (a n : ℝ) / (a (n - 1) : ℝ) ^ 2) Filter.atTop (nhds 1))
