@@ -22,7 +22,7 @@ dichotomy, repulsion, collision-density, and sharp floor-shifted series results:
 1. **Positive-variation rigidity & overlap (Theorems 1.2(a)–(c)):** eventual Sylvester rigidity
    under sublinear positive variation of `R_j = ∏_{i < j} a_{N0+i}^2 / a_{N0+i+1}`, an
    eventually-Sylvester vs. eventually-pairwise-coprime dichotomy under linear positive variation,
-   and rigidity under a multi-harmonic one-sided rate with superpolynomial prefix-LCM overlap.
+   and rigidity under a multi-harmonic one-sided rate with super-`J^{c-1}` prefix-LCM overlap.
 2. **Zero-density collisions & divisibility irrationality (Theorems 1.3(a)–(b)):** asymptotic
    density zero for non-coprime collisions under any rational sum, and unconditional irrationality
    when multiples of a fixed integer `d ≥ 2` have positive upper asymptotic density.
@@ -79,7 +79,7 @@ theorem eventually_sylvester_or_eventually_pairwise_coprime_of_linear_pos_var
     (∃ M : ℕ, ∀ j k : ℕ, M ≤ j → j < k → Nat.Coprime (a (N0 + j)) (a (N0 + k))) := by
   sorry
 
-/-- **Theorem 1.2(c) (Multi-harmonic rate with superpolynomial prefix-LCM overlap):**
+/-- **Theorem 1.2(c) (Multi-harmonic rate with super-`J^{c-1}` prefix-LCM overlap):**
 If `((k + 1) - c) a_{N0+k}^2 ≤ (k + 1) a_{N0+k+1}` for all `k ≥ K0` and the cumulative
 prefix-LCM overlap `O_J = ∏_{k < J} gcd(lcm_{i < k} a_{N0+i}, a_{N0+k})` satisfies
 `limsup_{J → ∞} O_J / J^{c - 1} = ∞`, then rationality forces eventual Sylvester rigidity. -/
