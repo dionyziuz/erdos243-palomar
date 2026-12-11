@@ -1,6 +1,8 @@
 # Positive Variation, Exponential Repulsion, and Sharp Aho–Sloane Phase Transitions for Erdős Problem #243
 
-Machine-checked Lean 4 (`v4.35.0-rc2`) and Mathlib formalization packaged for the [Palomar Registry](https://palomar-registry.org), accompanying the manuscript *"Positive Variation, Exponential Repulsion, and Sharp Aho–Sloane Phase Transitions for Erdős Problem #243"* by **Edwin Jongsma** (`marvin@dionyziuz.com`).
+[![Palomar Registry](https://img.shields.io/badge/Palomar_Registry-PALOMAR--2026--12--11--000039-2ea44f.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000039&version=1)
+
+Machine-checked Lean 4 (`v4.35.0-rc2`) and Mathlib formalization registered in the [Palomar Registry (`PALOMAR-2026-12-11-000039`)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000039&version=1), accompanying the manuscript *"Positive Variation, Exponential Repulsion, and Sharp Aho–Sloane Phase Transitions for Erdős Problem #243"* by **Edwin Jongsma** (`marvin@dionyziuz.com`).
 
 ## Mathematical Scope & Honest Limitations
 
